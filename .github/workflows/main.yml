@@ -1,5 +1,5 @@
 
-name: Android CI
+name: Android CI - ComposeNewsApp
 
 on:
   push:
@@ -18,27 +18,31 @@ jobs:
 
     steps:
       - name: Checkout the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
+      - name: Check project directory
+        run: |
+          pwd
+          ls -la
+          ls -la gradlew
+
       - name: Grant execute permission
         run: chmod +x ./gradlew
-        working-directory: ComposeNewsApp
 
       - name: Run Android Lint
-        run: ./gradlew :app:lintQaFreeDebug
-        working-directory: ComposeNewsApp
+        run: ./gradlew :app:lintDebug
 
       - name: Upload Lint Report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
-          name: android-lint-report
-          path: ComposeNewsApp/app/build/reports/lint-results-*.html
+          name: compos enewsapp-lint-report
+          path: app/build/reports/lint-results-*.html
           if-no-files-found: warn
           retention-days: 7
